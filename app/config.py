@@ -6,6 +6,15 @@ load_dotenv()
 class Config:
     GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
     GEMINI_MODEL = os.getenv("GEMINI_MODEL")
+    EMBEDDING_MODEL = os.getenv(
+    "EMBEDDING_MODEL",
+    "sentence-transformers/all-MiniLM-L6-v2"
+    )
+
+    CHROMA_DB_PATH = os.getenv(
+    "CHROMA_DB_PATH",
+    "data/chroma_db"
+    )
 
     @classmethod
     def validate(cls):
